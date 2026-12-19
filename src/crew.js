@@ -20,7 +20,7 @@ export async function runCrew(opts={}){
     const candidate=fresh.find(f=>f.classification==='safe-fix');
     let fixResult,verifyResult;
     try{fixResult=await fix({finding:candidate,target,allowFix});}catch(e){fixResult={status:'failed',reason:String(e.message)};}
-    verifyResult=fixResult.status==='fixed-on-branch'?await verify({target,testCommand}):{status:'skipped',reason:'no branch fix to verify'};
+    verifyResult=fixResult.status==='fixed-on-branch'?await verify({target,testCommand,sonarProject,sonarToken}):{status:'skipped',reason:'no branch fix to verify'};
     const record={cycle,at:new Date().toISOString(),findings:fresh,fix:fixResult,verify:verifyResult,prDecision:prDecision({fixResult,verifyResult})};
     state.cycles.push(record); state.seen.push(...fresh.map(f=>f.fingerprint)); state.completedSteps.push(step);
     await saveCheckpoint(checkpointPath,state); await log({event:'cycle-complete',cycle,findings:fresh.length,fix:fixResult.status,verify:verifyResult.status});

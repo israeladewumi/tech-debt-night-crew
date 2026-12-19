@@ -1,7 +1,7 @@
 {
   "id": "tech-debt-night-crew-workflow",
   "name": "Tech Debt Night Crew Workflow",
-  "description": "Enterprise agent generated from builder brief. Signals: governed. Brief: Build a reliable local agent for Tech Debt Night Crew.",
+  "description": "Governed wrapper for the local Scout, Fixer, Verifier, and Reporter runner. It does not itself execute or simulate those implementations.",
   "entryNodeIds": [
     "input"
   ],
@@ -17,14 +17,14 @@
       "id": "agent",
       "kind": "agent",
       "label": "Tech Debt Night Crew",
-      "description": "Enterprise agent generated from builder brief. Signals: governed. Brief: Build a reliable local agent for Tech Debt Night Crew.",
+      "description": "Governed wrapper for the local Scout, Fixer, Verifier, and Reporter runner. It does not itself execute or simulate those implementations.",
       "config": {
         "agent": {
           "id": "tech-debt-night-crew",
           "name": "Tech Debt Night Crew",
-          "instructions": "Operate as Reliable Local Tech Debt Night Agent. User goal: Build a reliable local agent for Tech Debt Night Crew.. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions.",
+          "instructions": "This Omega node describes and governs the local Night Crew runner; it does not invoke it. Scout/Fixer/Verifier/Reporter are implemented by npm run night-crew. Report only persisted runner evidence; never fabricate execution or logs.",
           "model": "echo",
-          "description": "Enterprise agent generated from builder brief. Signals: governed. Brief: Build a reliable local agent for Tech Debt Night Crew.",
+          "description": "Governed wrapper for the local Scout, Fixer, Verifier, and Reporter runner. It does not itself execute or simulate those implementations.",
           "modalities": [
             "text"
           ],
